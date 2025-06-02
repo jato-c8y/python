@@ -1,0 +1,9 @@
+diff -ruN ActualSrc/Python-3.13.3/Misc/python-config.in UpdatedSrc/Python-3.13.3/Misc/python-config.in
+--- ActualSrc/Python-3.13.3/Misc/python-config.in	2025-04-08 14:54:08.000000000 +0100
++++ UpdatedSrc/Python-3.13.3/Misc/python-config.in	2025-04-29 14:42:19.115848637 +0100
+@@ -1,4 +1,4 @@
+-#!@EXENAME@
++#!/usr/bin/env python3.13
+ # -*- python -*-
+ 
+ # Keep this script in sync with python-config.sh.in
