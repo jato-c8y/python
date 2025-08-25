@@ -1,0 +1,29 @@
+#
+# Don't rewrite the scripts to have an explicit path in them during build, keep /usr/bin/env python
+#
+--- Lib/distutils/command/build_scripts.py
++++ Lib/distutils/command/build_scripts.py
+@@ -96,15 +96,7 @@
+                          self.build_dir)
+                 updated_files.append(outfile)
+                 if not self.dry_run:
+-                    if not sysconfig.python_build:
+-                        executable = self.executable
+-                    else:
+-                        executable = os.path.join(
+-                            sysconfig.get_config_var("BINDIR"),
+-                           "python%s%s" % (sysconfig.get_config_var("VERSION"),
+-                                           sysconfig.get_config_var("EXE")))
+-                    executable = os.fsencode(executable)
+-                    shebang = b"#!" + executable + post_interp + b"\n"
++                    shebang = b"#!/usr/bin/env python3"b"\n"
+                     # Python parser starts to read a script using UTF-8 until
+                     # it gets a #coding:xxx cookie. The shebang has to be the
+                     # first line of a file, the #coding:xxx cookie cannot be
+--- Misc/python-config.in
++++ Misc/python-config.in
+@@ -1,4 +1,4 @@
+-#!@EXENAME@
++#!/usr/bin/env python3.9
+ # -*- python -*-
+

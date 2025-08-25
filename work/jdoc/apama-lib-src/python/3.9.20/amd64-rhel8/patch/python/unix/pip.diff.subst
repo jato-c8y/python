@@ -1,0 +1,16 @@
+#
+# Update setuptools so it has recent security fixes and update pip, which requires setuptools, to ensure setuptools is supported.
+#
+--- Lib/ensurepip/__init__.py
++++ Lib/ensurepip/__init__.py
+@@ -11,8 +11,8 @@
+ 
+ 
+ __all__ = ["version", "bootstrap"]
+-_SETUPTOOLS_VERSION = "58.1.0"
+-_PIP_VERSION = "23.0.1"
++_SETUPTOOLS_VERSION = "70.3.0" # Updated so it has fixes for new security issues
++_PIP_VERSION = "24.2" # Updated to ensure setuptools is still supported
+ _PROJECTS = [
+     ("setuptools", _SETUPTOOLS_VERSION, "py3"),
+     ("pip", _PIP_VERSION, "py3"),
